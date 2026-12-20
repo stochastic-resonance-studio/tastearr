@@ -20,6 +20,48 @@ cp .env.example .env
 docker compose up
 ```
 
+### Prebuilt image (no clone)
+
+Multi-arch images (`linux/amd64`, `linux/arm64`) are published to
+`ghcr.io/stochastic-resonance-studio/tastearr` on every release: `latest`,
+`X.Y.Z` and `X.Y` tags.
+
+```bash
+mkdir tastearr && cd tastearr
+curl -fsSL -o .env https://raw.githubusercontent.com/stochastic-resonance-studio/tastearr/main/.env.example
+# edit .env as above
+```
+
+Save this as `docker-compose.yml` next to `.env`, then `docker compose up -d`:
+
+```yaml
+services:
+  tastearr:
+    image: ghcr.io/stochastic-resonance-studio/tastearr:latest
+    ports:
+      - "8000:8000"
+    env_file: .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - tastearr-data:/data
+    depends_on:
+      - flaresolverr
+    restart: unless-stopped
+
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:v3.5.2
+    environment:
+      LOG_LEVEL: info
+    restart: unless-stopped
+
+volumes:
+  tastearr-data:
+```
+
+Pin a version (e.g. `:0.1.0`) instead of `latest` if you want upgrades to be
+explicit; `docker compose pull && docker compose up -d` upgrades.
+
 Then:
 
 1. Open http://localhost:8000.
