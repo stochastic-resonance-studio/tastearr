@@ -1,5 +1,7 @@
 # Tastearr
 
+![Tastearr Discover view](docs/screenshot.jpg)
+
 Tastearr scrapes year-end "best albums" lists from ten music publications
 (see [Sources](#sources)), resolves each album's artist to a MusicBrainz ID, diffs the
 result against your existing Lidarr library, and scores the leftovers
