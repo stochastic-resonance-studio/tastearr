@@ -10,7 +10,7 @@ export default function LidarrPill({ state }: { state?: string }) {
   const pill = state ? MAP[state] : undefined;
   if (!pill) return null;
   return (
-    <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium ${pill.cls}`}>
+    <span className={`inline-flex items-center px-1.5 py-0.5 rounded-sm text-xs font-medium ${pill.cls}`}>
       {pill.label}
     </span>
   );

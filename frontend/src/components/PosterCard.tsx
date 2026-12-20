@@ -49,7 +49,7 @@ export default function PosterCard({
         }
       }}
       className={
-        "group relative flex flex-col rounded-lg border bg-surface overflow-hidden cursor-pointer outline-none transition-all " +
+        "group relative flex flex-col rounded-lg border bg-surface overflow-hidden cursor-pointer outline-hidden transition-all " +
         "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg " +
         (selected
           ? "border-accent ring-2 ring-accent"
@@ -82,27 +82,27 @@ export default function PosterCard({
             checked={selected}
             onChange={() => onToggle(row.id)}
             onClick={(e) => e.stopPropagation()}
-            className="h-4 w-4 rounded accent-accent outline-none
+            className="h-4 w-4 rounded accent-accent outline-hidden
                        focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           />
         </div>
 
-        <div className="absolute right-2 top-2 rounded-md bg-surface/90 px-0.5 shadow-sm backdrop-blur-sm">
+        <div className="absolute right-2 top-2 rounded-md bg-surface/90 px-0.5 shadow-xs backdrop-blur-xs">
           <StatusBadge state={row.state} />
         </div>
 
         {row.lidarr_state && row.lidarr_state !== "absent" && (
-          <div className="absolute left-2 top-2 rounded-md bg-surface/90 px-0.5 shadow-sm backdrop-blur-sm">
+          <div className="absolute left-2 top-2 rounded-md bg-surface/90 px-0.5 shadow-xs backdrop-blur-xs">
             <LidarrPill state={row.lidarr_state} />
           </div>
         )}
 
-        <div className="absolute bottom-2 left-2 rounded-md bg-surface/90 px-1.5 py-0.5 shadow-sm backdrop-blur-sm">
+        <div className="absolute bottom-2 left-2 rounded-md bg-surface/90 px-1.5 py-0.5 shadow-xs backdrop-blur-xs">
           <ScoreChip score={row.score} />
         </div>
 
         <div
-          className={"absolute inset-x-0 bottom-0 flex gap-1 bg-gradient-to-t from-surface/95 to-transparent p-2 pt-6 transition-opacity " + reveal}
+          className={"absolute inset-x-0 bottom-0 flex gap-1 bg-linear-to-t from-surface/95 to-transparent p-2 pt-6 transition-opacity " + reveal}
         >
           <button
             type="button"
@@ -110,7 +110,7 @@ export default function PosterCard({
               e.stopPropagation();
               onAction(row.id, "approve");
             }}
-            className="flex-1 rounded px-2 py-1 text-xs font-medium bg-status-approved/15 text-status-approved hover:bg-status-approved/25 transition-colors outline-none
+            className="flex-1 rounded px-2 py-1 text-xs font-medium bg-status-approved/15 text-status-approved hover:bg-status-approved/25 transition-colors outline-hidden
                        focus-visible:ring-2 focus-visible:ring-accent"
           >
             Approve
@@ -121,7 +121,7 @@ export default function PosterCard({
               e.stopPropagation();
               onAction(row.id, "ban");
             }}
-            className="flex-1 rounded px-2 py-1 text-xs font-medium bg-status-banned/15 text-status-banned hover:bg-status-banned/25 transition-colors outline-none
+            className="flex-1 rounded px-2 py-1 text-xs font-medium bg-status-banned/15 text-status-banned hover:bg-status-banned/25 transition-colors outline-hidden
                        focus-visible:ring-2 focus-visible:ring-accent"
           >
             Ban

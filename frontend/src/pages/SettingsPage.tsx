@@ -33,7 +33,7 @@ function Field({
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
         className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-fg
-                   placeholder:text-fg-faint hover:border-fg-faint focus:outline-none focus:ring-2
+                   placeholder:text-fg-faint hover:border-fg-faint focus:outline-hidden focus:ring-2
                    focus:ring-accent/50 focus:border-accent transition-colors"
       />
     </label>
@@ -127,7 +127,7 @@ export default function SettingsPage() {
             type="checkbox"
             checked={form.auto_approve === "true"}
             onChange={(e) => setForm({ ...form, auto_approve: String(e.target.checked) })}
-            className="h-4 w-4 rounded border-border accent-accent outline-none
+            className="h-4 w-4 rounded border-border accent-accent outline-hidden
                        focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           />
           <span className="text-sm text-fg">Auto-approve compatible suggestions</span>
@@ -141,14 +141,14 @@ export default function SettingsPage() {
       <div className="flex items-center gap-2">
         <button
           onClick={save}
-          className="px-3 py-1.5 rounded-md text-sm font-medium bg-accent text-accent-fg hover:opacity-90 transition-opacity outline-none
+          className="px-3 py-1.5 rounded-md text-sm font-medium bg-accent text-accent-fg hover:opacity-90 transition-opacity outline-hidden
                      focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
           Save
         </button>
         <button
           onClick={test}
-          className="px-3 py-1.5 rounded-md text-sm font-medium bg-surface-2 text-fg-muted hover:text-fg hover:bg-border transition-colors outline-none
+          className="px-3 py-1.5 rounded-md text-sm font-medium bg-surface-2 text-fg-muted hover:text-fg hover:bg-border transition-colors outline-hidden
                      focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
           Test connection

@@ -17,7 +17,7 @@ const ACTION_STYLE: Record<(typeof ACTIONS)[number], string> = {
 };
 
 const FOCUS_RING =
-  "outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
+  "outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
 
 const LISTEN_STYLE = {
   spotify: "bg-status-approved/10 text-status-approved hover:bg-status-approved/20",
@@ -66,7 +66,7 @@ export default function DetailDrawer({
     <>
       {/* Scrim: only shown as an overlay below the lg breakpoint, where the drawer floats above content. */}
       <div
-        className="fixed inset-0 z-40 bg-bg/80 backdrop-blur-sm lg:hidden"
+        className="fixed inset-0 z-40 bg-bg/80 backdrop-blur-xs lg:hidden"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -86,7 +86,7 @@ export default function DetailDrawer({
             <button
               onClick={onClose}
               aria-label="close detail"
-              className="rounded text-fg-faint hover:text-fg transition-colors text-lg leading-none px-1 outline-none
+              className="rounded text-fg-faint hover:text-fg transition-colors text-lg leading-none px-1 outline-hidden
                          focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               ✕
@@ -156,7 +156,7 @@ export default function DetailDrawer({
               <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1 text-sm">
                 {data.artist.links.map((l) => (
                   <a key={l.url} href={l.url} target="_blank" rel="noreferrer"
-                     className="rounded text-accent outline-none hover:underline
+                     className="rounded text-accent outline-hidden hover:underline
                                 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">{l.label}</a>
                 ))}
               </div>
@@ -173,7 +173,7 @@ export default function DetailDrawer({
               height={152}
               frameBorder="0"
               allow="encrypted-media; clipboard-write"
-              className="rounded"
+              className="rounded-sm"
             />
           </Section>
         )}
@@ -181,24 +181,24 @@ export default function DetailDrawer({
         <Section title="Listen">
           <div className="flex flex-wrap gap-2 text-sm">
             <a href={links.spotify} target="_blank" rel="noreferrer"
-               className={`px-2 py-1 rounded transition-colors ${FOCUS_RING} ${LISTEN_STYLE.spotify}`}>Spotify</a>
+               className={`px-2 py-1 rounded-sm transition-colors ${FOCUS_RING} ${LISTEN_STYLE.spotify}`}>Spotify</a>
             <a href={links.youtube} target="_blank" rel="noreferrer"
-               className={`px-2 py-1 rounded transition-colors ${FOCUS_RING} ${LISTEN_STYLE.youtube}`}>YouTube</a>
+               className={`px-2 py-1 rounded-sm transition-colors ${FOCUS_RING} ${LISTEN_STYLE.youtube}`}>YouTube</a>
             <a href={links.bandcamp} target="_blank" rel="noreferrer"
-               className={`px-2 py-1 rounded transition-colors ${FOCUS_RING} ${LISTEN_STYLE.bandcamp}`}>Bandcamp</a>
+               className={`px-2 py-1 rounded-sm transition-colors ${FOCUS_RING} ${LISTEN_STYLE.bandcamp}`}>Bandcamp</a>
             {suggestion.album_mbid && (
               <a href={mbReleaseGroupUrl(suggestion.album_mbid)} target="_blank" rel="noreferrer"
-                 className={`px-2 py-1 rounded transition-colors ${FOCUS_RING} ${LISTEN_STYLE.mb}`}>MusicBrainz</a>
+                 className={`px-2 py-1 rounded-sm transition-colors ${FOCUS_RING} ${LISTEN_STYLE.mb}`}>MusicBrainz</a>
             )}
             <a href={mbArtistUrl(suggestion.artist_mbid)} target="_blank" rel="noreferrer"
-               className={`px-2 py-1 rounded transition-colors ${FOCUS_RING} ${LISTEN_STYLE.mb}`}>Artist (MB)</a>
+               className={`px-2 py-1 rounded-sm transition-colors ${FOCUS_RING} ${LISTEN_STYLE.mb}`}>Artist (MB)</a>
           </div>
         </Section>
 
         <div className="sticky bottom-0 mt-auto flex gap-1.5 px-4 py-3 border-t border-border bg-surface">
           {ACTIONS.map((a) => (
             <button key={a} onClick={() => onAction(suggestion.id, a)}
-              className={`flex-1 px-2 py-1.5 rounded text-sm font-medium capitalize transition-colors ${FOCUS_RING} ${ACTION_STYLE[a]}`}>
+              className={`flex-1 px-2 py-1.5 rounded-sm text-sm font-medium capitalize transition-colors ${FOCUS_RING} ${ACTION_STYLE[a]}`}>
               {a}
             </button>
           ))}

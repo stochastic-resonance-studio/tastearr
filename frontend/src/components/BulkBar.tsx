@@ -12,7 +12,7 @@ export default function BulkBar({ count, onBulk }: { count: number; onBulk: (a: 
             type="button"
             onClick={() => onBulk(a)}
             className={
-              "px-2.5 py-1 rounded-md text-sm font-medium capitalize transition-colors outline-none " +
+              "px-2.5 py-1 rounded-md text-sm font-medium capitalize transition-colors outline-hidden " +
               "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface " +
               (a === "approve"
                 ? "bg-accent text-accent-fg hover:opacity-90"

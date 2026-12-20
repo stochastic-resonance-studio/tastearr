@@ -34,7 +34,7 @@ function TierButtons({ genre, active, onSet }: { genre: string; active: GenreTie
           aria-label={`${tier} ${genre}`}
           title={label}
           onClick={() => onSet(tier)}
-          className={`flex h-7 w-7 items-center justify-center rounded-md border text-sm transition-colors outline-none
+          className={`flex h-7 w-7 items-center justify-center rounded-md border text-sm transition-colors outline-hidden
                       focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface
                       ${active === tier ? TIER_ACTIVE_CLASS[tier] : "border-border text-fg-faint hover:text-fg hover:border-fg-faint"}`}
         >
@@ -65,7 +65,7 @@ function ReviewChips({
                 type="button"
                 aria-label={`clear ${g.genre}`}
                 onClick={() => onClear(g.genre)}
-                className="text-fg-faint hover:text-fg outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                className="text-fg-faint hover:text-fg outline-hidden focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
               >
                 ×
               </button>
@@ -160,7 +160,7 @@ export default function TastePage() {
             type="button"
             onClick={() => rerank.mutate()}
             disabled={rerank.isPending}
-            className="px-3 py-1.5 rounded-md text-sm font-medium bg-accent text-accent-fg hover:opacity-90 transition-opacity outline-none
+            className="px-3 py-1.5 rounded-md text-sm font-medium bg-accent text-accent-fg hover:opacity-90 transition-opacity outline-hidden
                        focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-50"
           >
             {rerank.isPending ? "Re-ranking…" : "Re-rank now"}

@@ -28,7 +28,7 @@ const SORTS: { value: string; label: string }[] = [
 
 const selectCls =
   "bg-surface border border-border rounded-md px-2 py-1.5 text-sm text-fg " +
-  "hover:border-fg-faint focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent " +
+  "hover:border-fg-faint focus:outline-hidden focus:ring-2 focus:ring-accent/50 focus:border-accent " +
   "transition-colors cursor-pointer";
 
 export default function FilterBar({
@@ -78,7 +78,7 @@ export default function FilterBar({
           placeholder="Search…"
           aria-label="Search suggestions"
           className="w-48 rounded-md border border-border bg-surface py-1.5 pl-7 pr-2 text-sm text-fg
-                     placeholder:text-fg-faint hover:border-fg-faint focus:outline-none focus:ring-2
+                     placeholder:text-fg-faint hover:border-fg-faint focus:outline-hidden focus:ring-2
                      focus:ring-accent/50 focus:border-accent transition-colors"
         />
       </div>

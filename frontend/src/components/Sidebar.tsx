@@ -36,7 +36,7 @@ export default function Sidebar() {
               key={n.to}
               to={n.to}
               className={({ isActive }) =>
-                "flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-colors outline-none " +
+                "flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-colors outline-hidden " +
                 "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface " +
                 (isActive
                   ? "bg-accent/10 text-accent"
@@ -60,7 +60,7 @@ export default function Sidebar() {
         <NavLink
           to="/activity"
           className={({ isActive }) =>
-            "block px-3 py-2 rounded-md text-sm font-medium transition-colors outline-none " +
+            "block px-3 py-2 rounded-md text-sm font-medium transition-colors outline-hidden " +
             "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface " +
             (isActive ? "bg-accent/10 text-accent" : "text-fg-muted hover:bg-surface-2 hover:text-fg")
           }
@@ -70,7 +70,7 @@ export default function Sidebar() {
         <NavLink
           to="/settings"
           className={({ isActive }) =>
-            "block px-3 py-2 rounded-md text-sm font-medium transition-colors outline-none " +
+            "block px-3 py-2 rounded-md text-sm font-medium transition-colors outline-hidden " +
             "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface " +
             (isActive
               ? "bg-accent/10 text-accent"

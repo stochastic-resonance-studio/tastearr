@@ -7,7 +7,7 @@ const MAP: Record<string, string> = {
 
 export default function StatusBadge({ state }: { state: string }) {
   return (
-    <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium capitalize ${MAP[state] ?? "text-fg-muted bg-surface-2"}`}>
+    <span className={`inline-flex items-center px-1.5 py-0.5 rounded-sm text-xs font-medium capitalize ${MAP[state] ?? "text-fg-muted bg-surface-2"}`}>
       {state}
     </span>
   );

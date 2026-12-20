@@ -28,7 +28,7 @@ export default function SourcesMultiSelect(
               type="checkbox"
               checked={selected.includes(s.name)}
               onChange={(e) => toggle(s.name, e.target.checked)}
-              className="h-4 w-4 rounded border-border accent-accent outline-none
+              className="h-4 w-4 rounded border-border accent-accent outline-hidden
                          focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             />
             <span>{s.label}</span>

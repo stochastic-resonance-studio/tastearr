@@ -7,7 +7,7 @@ function parse(v: string): string[] {
 
 const triggerCls =
   "bg-surface border border-border rounded-md px-2 py-1.5 text-sm text-fg " +
-  "hover:border-fg-faint focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent " +
+  "hover:border-fg-faint focus:outline-hidden focus:ring-2 focus:ring-accent/50 focus:border-accent " +
   "transition-colors cursor-pointer";
 
 export default function GenreMultiSelect({
@@ -72,19 +72,19 @@ export default function GenreMultiSelect({
           <input value={query} onChange={(e) => setQuery(e.target.value)}
             placeholder="Search genres…" aria-label="Search genres"
             className="mb-2 w-full rounded border border-border bg-surface px-2 py-1 text-sm text-fg
-                       placeholder:text-fg-faint focus:outline-none focus:ring-2 focus:ring-accent/50" />
+                       placeholder:text-fg-faint focus:outline-hidden focus:ring-2 focus:ring-accent/50" />
 
           {count > 0 && (
             <div className="mb-2 flex flex-wrap gap-1">
               {selMacros.map((m) => (
-                <span key={`m-${m}`} className="inline-flex items-center gap-1 rounded bg-accent/15 px-1.5 py-0.5 text-xs text-accent">
+                <span key={`m-${m}`} className="inline-flex items-center gap-1 rounded-sm bg-accent/15 px-1.5 py-0.5 text-xs text-accent">
                   {m}
                   <button type="button" aria-label={`remove ${m}`} onClick={() => toggleMacro(m, false)}
                     className="hover:text-fg">×</button>
                 </span>
               ))}
               {selGenres.map((g) => (
-                <span key={`g-${g}`} className="inline-flex items-center gap-1 rounded bg-surface-2 px-1.5 py-0.5 text-xs text-fg">
+                <span key={`g-${g}`} className="inline-flex items-center gap-1 rounded-sm bg-surface-2 px-1.5 py-0.5 text-xs text-fg">
                   {g}
                   <button type="button" aria-label={`remove ${g}`} onClick={() => toggleGenre(g, false)}
                     className="text-fg-faint hover:text-fg">×</button>
@@ -105,7 +105,7 @@ export default function GenreMultiSelect({
                     <input type="checkbox" aria-label={`all ${g.macro}`}
                       checked={selMacros.includes(g.macro)}
                       onChange={(e) => toggleMacro(g.macro, e.target.checked)}
-                      className="h-4 w-4 rounded border-border accent-accent outline-none
+                      className="h-4 w-4 rounded border-border accent-accent outline-hidden
                                  focus-visible:ring-2 focus-visible:ring-accent" />
                     <button type="button" aria-label={`toggle ${g.macro}`} aria-expanded={showKids}
                       onClick={() => toggleExpand(g.macro)}
@@ -119,7 +119,7 @@ export default function GenreMultiSelect({
                         <label key={k} className="flex items-center gap-2 px-1 py-0.5 text-sm text-fg">
                           <input type="checkbox" aria-label={k} checked={selGenres.includes(k)}
                             onChange={(e) => toggleGenre(k, e.target.checked)}
-                            className="h-4 w-4 rounded border-border accent-accent outline-none
+                            className="h-4 w-4 rounded border-border accent-accent outline-hidden
                                        focus-visible:ring-2 focus-visible:ring-accent" />
                           <span className="truncate">{k}</span>
                         </label>

@@ -25,7 +25,7 @@ export default function RefreshButton() {
     <div className="flex flex-col gap-1">
       <button onClick={() => mut.mutate()} disabled={status?.running}
         className="w-full px-3 py-1.5 rounded-md text-sm font-medium bg-accent text-accent-fg
-                   hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity outline-none
+                   hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity outline-hidden
                    focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
         {status?.running ? "Refreshing…" : "Refresh"}
       </button>

@@ -32,7 +32,7 @@ function SortableHeader({
       <button
         type="button"
         onClick={() => onSort(sortKey)}
-        className={"inline-flex items-center gap-1 rounded text-xs font-medium uppercase tracking-wide transition-colors outline-none hover:text-fg " +
+        className={"inline-flex items-center gap-1 rounded-sm text-xs font-medium uppercase tracking-wide transition-colors outline-hidden hover:text-fg " +
           "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface " +
           (active ? "text-fg" : "text-fg-muted")}
       >
@@ -79,7 +79,7 @@ export default function DataTable({
   }, [rows, sortKey, sortDir]);
 
   return (
-    <div className="overflow-auto rounded border border-border">
+    <div className="overflow-auto rounded-sm border border-border">
       <table className="w-full text-sm border-collapse">
         <thead className="sticky top-0 z-10 bg-surface border-b border-border">
           <tr>
@@ -108,7 +108,7 @@ export default function DataTable({
                   onSelectDetail(r.id);
                 }
               }}
-              className={"border-b border-border last:border-b-0 cursor-pointer outline-none transition-colors " +
+              className={"border-b border-border last:border-b-0 cursor-pointer outline-hidden transition-colors " +
                 "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent " +
                 (selectedDetailId === r.id ? "bg-accent/5" : "hover:bg-surface-2")}
             >
@@ -118,7 +118,7 @@ export default function DataTable({
                   aria-label={`select ${r.artist_name}`}
                   checked={selected.has(r.id)}
                   onChange={() => onToggle(r.id)}
-                  className="h-4 w-4 rounded accent-accent outline-none
+                  className="h-4 w-4 rounded accent-accent outline-hidden
                              focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                 />
               </td>
@@ -126,7 +126,7 @@ export default function DataTable({
               <td className="px-3 py-2 text-fg">{r.album_name}</td>
               <td className="px-3 py-2 font-mono tabular-nums text-fg-muted whitespace-nowrap">{releaseText(r)}</td>
               <td className="px-3 py-2 text-fg-muted">{r.sources.join(", ")}</td>
-              <td className="px-3 py-2 max-w-[12rem]">
+              <td className="px-3 py-2 max-w-48">
                 <GenreChips genres={r.genres} matched={matched} />
               </td>
               <td className="px-3 py-2">
@@ -143,7 +143,7 @@ export default function DataTable({
                   <button
                     key={a}
                     onClick={() => onAction(r.id, a)}
-                    className="px-2 py-0.5 rounded text-xs capitalize bg-surface-2 text-fg-muted hover:bg-border hover:text-fg transition-colors outline-none
+                    className="px-2 py-0.5 rounded text-xs capitalize bg-surface-2 text-fg-muted hover:bg-border hover:text-fg transition-colors outline-hidden
                                focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                   >
                     {a}

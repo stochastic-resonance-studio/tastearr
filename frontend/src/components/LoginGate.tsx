@@ -37,7 +37,7 @@ export default function LoginGate({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen flex items-center justify-center bg-bg">
         <form
           onSubmit={handleSubmit}
-          className="w-80 rounded-lg border border-border bg-surface p-6 space-y-4 shadow-sm"
+          className="w-80 rounded-lg border border-border bg-surface p-6 space-y-4 shadow-xs"
         >
           <h1 className="font-display text-lg font-semibold text-center text-fg tracking-tight">
             Tastearr
@@ -50,7 +50,7 @@ export default function LoginGate({ children }: { children: React.ReactNode }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-fg
-                         placeholder:text-fg-faint hover:border-fg-faint focus:outline-none focus:ring-2
+                         placeholder:text-fg-faint hover:border-fg-faint focus:outline-hidden focus:ring-2
                          focus:ring-accent/50 focus:border-accent transition-colors"
             />
             {error && (
@@ -60,7 +60,7 @@ export default function LoginGate({ children }: { children: React.ReactNode }) {
           <button
             type="submit"
             className="w-full rounded-md px-3 py-2 text-sm font-medium bg-accent text-accent-fg
-                       hover:opacity-90 transition-opacity outline-none
+                       hover:opacity-90 transition-opacity outline-hidden
                        focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             Unlock

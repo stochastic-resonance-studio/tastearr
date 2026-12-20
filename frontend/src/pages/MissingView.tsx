@@ -166,7 +166,7 @@ export default function MissingView() {
               <>
                 <div className="flex gap-4">
                   {enr.cover_url && (
-                    <img src={enr.cover_url} alt="" className="w-24 h-24 rounded object-cover shrink-0" />
+                    <img src={enr.cover_url} alt="" className="w-24 h-24 rounded-sm object-cover shrink-0" />
                   )}
                   <div className="min-w-0">
                     <div className="text-fg font-medium">{enr.album}</div>

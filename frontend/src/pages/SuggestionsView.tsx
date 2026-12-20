@@ -120,7 +120,7 @@ export default function SuggestionsView({ state, title }: { state: string; title
         </TopBar>
         <div className="flex-1 overflow-auto p-6">
           {shown.length === 0 ? (
-            <div className="flex h-full min-h-[16rem] flex-col items-center justify-center gap-1 text-center">
+            <div className="flex h-full min-h-64 flex-col items-center justify-center gap-1 text-center">
               <p className="font-display text-base font-medium text-fg">
                 No {SECTION_LABEL[state] ?? title.toLowerCase()} albums
               </p>

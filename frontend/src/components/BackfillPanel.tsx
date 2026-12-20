@@ -4,7 +4,7 @@ import { getBackfillOverview, startDiscover, startBackfillYear } from "../api";
 
 const btn =
   "px-2.5 py-1 rounded-md text-xs font-medium bg-accent text-accent-fg hover:opacity-90 " +
-  "disabled:opacity-40 disabled:cursor-not-allowed transition-opacity outline-none " +
+  "disabled:opacity-40 disabled:cursor-not-allowed transition-opacity outline-hidden " +
   "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
 
 export default function BackfillPanel() {
