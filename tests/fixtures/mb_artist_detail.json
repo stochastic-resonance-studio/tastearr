@@ -1,0 +1,6 @@
+{"id": "art-1", "name": "Artist One", "area": {"name": "United States"},
+ "tags": [{"name": "indie rock", "count": 5}, {"name": "post-punk", "count": 2}],
+ "relations": [
+   {"type": "wikipedia", "url": {"resource": "https://en.wikipedia.org/wiki/Artist_One"}},
+   {"type": "free streaming", "url": {"resource": "https://spotify.com/x"}}
+ ]}

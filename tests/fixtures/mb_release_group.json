@@ -1,0 +1,5 @@
+{"id": "rg-1", "title": "Album One", "first-release-date": "2025-03-14",
+ "releases": [
+   {"id": "rel-early", "status": "Official", "date": "2025-03-14"},
+   {"id": "rel-late", "status": "Official", "date": "2025-09-01"}
+ ]}

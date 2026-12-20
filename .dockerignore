@@ -1,0 +1,12 @@
+**/node_modules
+**/__pycache__
+**/.venv
+frontend/dist
+*.db
+.git
+.idea
+.pytest_cache
+tests
+docs
+.superpowers
+.env

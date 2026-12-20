@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+*.db
+
+# Node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Env
+.env
+
+# IDE
+.idea/
+
+# SDD scratch
+.superpowers/
+
+# OS
+.DS_Store
+
+# Agent tooling
+.claude/
+.junie/

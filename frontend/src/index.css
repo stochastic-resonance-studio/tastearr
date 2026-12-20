@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 249 250 251; --surface: 255 255 255; --surface-2: 244 246 248;
+  --border: 226 229 233; --fg: 17 20 24; --fg-muted: 100 110 122; --fg-faint: 148 158 168;
+  --accent: 13 148 136; --accent-fg: 255 255 255;
+  --status-pending: 217 119 6; --status-approved: 5 150 105;
+  --status-banned: 225 29 72; --status-removed: 100 116 139;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: 11 13 16; --surface: 18 21 26; --surface-2: 26 31 39;
+    --border: 38 44 54; --fg: 237 240 243; --fg-muted: 148 158 170; --fg-faint: 100 110 122;
+    --accent: 45 212 191; --accent-fg: 8 12 14;
+    --status-pending: 245 158 11; --status-approved: 16 185 129;
+    --status-banned: 244 63 94; --status-removed: 148 163 184;
+  }
+}
+body { @apply bg-bg text-fg; font-feature-settings: "cv02","cv03","cv04"; }
