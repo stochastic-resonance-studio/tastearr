@@ -156,7 +156,7 @@ def test_failing_source_is_skipped():
 def test_refresh_updates_existing_pending_preserving_state_and_created_at():
     with _s() as s:
         # Seed an existing pending suggestion
-        old_dt = datetime(2000, 1, 1)  # naive datetime to match SQLite behavior
+        old_dt = datetime(2000, 1, 1, tzinfo=timezone.utc)  # sqlmodel round-trips UTC-aware
         original = Suggestion(
             artist_mbid="art-1", artist_name="Artist One",
             album_name="OLD ALBUM", year=2024, rank=99, score=0.0,
