@@ -1,5 +1,5 @@
 # ---- stage 1: build SPA ----
-FROM node:22-slim AS frontend
+FROM node:24-slim AS frontend
 WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json* ./
 RUN npm install
@@ -17,7 +17,7 @@ RUN npm run build
 # correctly points at /app/frontend/dist. `pip install .` still runs (and
 # still needs the [build-system] table in pyproject.toml) so all runtime
 # dependencies declared in pyproject.toml get installed.
-FROM python:3.12-slim
+FROM python:3.14-slim
 WORKDIR /app
 COPY pyproject.toml ./
 COPY backend/ ./backend/
