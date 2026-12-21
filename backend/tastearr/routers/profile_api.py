@@ -1,3 +1,5 @@
+import time
+
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
@@ -31,6 +33,22 @@ def _album_years(cfg: dict) -> list[int]:
         return LidarrClient(cfg["lidarr_url"], cfg["lidarr_api_key"], c).get_album_years()
 
 
+# Pulling the whole Lidarr artist + album lists takes tens of seconds on big
+# libraries, and every page load hits /api/profile (sidebar + Taste page).
+_LIBRARY_CACHE: dict = {"key": None, "ts": 0.0, "data": None}
+_LIBRARY_TTL = 600.0
+
+
+def _library_snapshot(cfg: dict) -> tuple[list[LidarrArtist], list[int]]:
+    key = (cfg["lidarr_url"], cfg["lidarr_api_key"])
+    now = time.monotonic()
+    if _LIBRARY_CACHE["key"] == key and now - _LIBRARY_CACHE["ts"] < _LIBRARY_TTL:
+        return _LIBRARY_CACHE["data"]
+    data = (_library(cfg), _album_years(cfg))  # raises on Lidarr errors: never cached
+    _LIBRARY_CACHE.update(key=key, ts=now, data=data)
+    return data
+
+
 @router.get("/profile")
 def profile(session: Session = Depends(get_session)):
     cfg = get_config(session)
@@ -39,7 +57,7 @@ def profile(session: Session = Depends(get_session)):
     if not _configured(cfg):
         return build_taste([], [], genre_prefs, macro_prefs)
     try:
-        artists, years = _library(cfg), _album_years(cfg)
+        artists, years = _library_snapshot(cfg)
     except Exception:  # noqa: BLE001 — Lidarr down: still return prefs-shaped payload
         artists, years = [], []
     return build_taste(artists, years, genre_prefs, macro_prefs)

@@ -73,3 +73,32 @@ def test_put_macro_pref_upsert_and_neutral_delete(ctx):
 
 def test_put_macro_pref_invalid_tier_422(ctx):
     assert TestClient(app).put("/api/macro-prefs", json={"macro": "x", "tier": "nope"}).status_code == 422
+
+
+def test_profile_caches_lidarr_library_per_config(ctx, monkeypatch):
+    from tastearr.clients.lidarr import LidarrArtist
+    calls = {"n": 0, "fail": True}
+
+    def lib(cfg):
+        calls["n"] += 1
+        if calls["fail"]:
+            raise httpx.ConnectError("down")
+        return [LidarrArtist(foreign_artist_id="a", artist_name="A", genres=["Techno"], album_count=1)]
+
+    monkeypatch.setattr(papi, "_library", lib)
+    monkeypatch.setattr(papi, "_album_years", lambda cfg: [2020])
+    monkeypatch.setitem(papi._LIBRARY_CACHE, "key", None)
+    with Session(ctx) as s:
+        s.add(AppSetting(key="lidarr_url", value="http://x")); s.add(AppSetting(key="lidarr_api_key", value="k"))
+        s.commit()
+    c = TestClient(app)
+    assert c.get("/api/profile").json()["total_artists"] == 0   # Lidarr down: not cached
+    calls["fail"] = False
+    assert c.get("/api/profile").json()["total_artists"] == 1
+    assert c.get("/api/profile").json()["total_artists"] == 1
+    assert calls["n"] == 2                                       # second success served from cache
+    with Session(ctx) as s:
+        s.get(AppSetting, "lidarr_api_key").value = "k2"
+        s.commit()
+    c.get("/api/profile")
+    assert calls["n"] == 3                                       # config change refetches
