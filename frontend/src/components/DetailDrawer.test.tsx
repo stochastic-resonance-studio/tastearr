@@ -17,6 +17,14 @@ function wrap(ui: React.ReactNode) {
 }
 
 describe("DetailDrawer", () => {
+  it("closes on Escape", () => {
+    vi.spyOn(globalThis, "fetch").mockReturnValue(new Promise(() => {}));
+    const onClose = vi.fn();
+    render(wrap(<DetailDrawer suggestion={suggestion} matchedGenres={new Set()} onAction={() => {}} onClose={onClose} />));
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   it("renders source breakdown, tracklist, and listen links", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify({
       artist_mbid: "art-1", album_mbid: "rg-1", release_date: "2000-10-02",

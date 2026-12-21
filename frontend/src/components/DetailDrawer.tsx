@@ -62,6 +62,12 @@ export default function DetailDrawer({
     setArtOk(true);
   }, [suggestion.id]);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
   return (
     <>
       {/* Scrim: only shown as an overlay below the lg breakpoint, where the drawer floats above content. */}
