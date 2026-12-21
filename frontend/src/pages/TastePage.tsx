@@ -15,11 +15,11 @@ const TIER_ACTIVE_CLASS: Record<GenreTier, string> = {
   block: "bg-status-banned/15 text-status-banned border-status-banned/40",
 };
 
-function Tile({ label, value }: { label: string; value: number }) {
+function Tile({ label, value }: { label: string; value: number | undefined }) {
   return (
     <div className="rounded-lg border border-border bg-surface p-4">
       <div className="text-xs text-fg-faint">{label}</div>
-      <div className="font-mono text-2xl tabular-nums text-fg">{value}</div>
+      <div className="font-mono text-2xl tabular-nums text-fg">{value ?? "–"}</div>
     </div>
   );
 }
@@ -79,7 +79,7 @@ function ReviewChips({
 
 export default function TastePage() {
   const qc = useQueryClient();
-  const { data } = useQuery({ queryKey: ["profile"], queryFn: getProfile });
+  const { data, isPending } = useQuery({ queryKey: ["profile"], queryFn: getProfile });
   const [expandedMacros, setExpandedMacros] = useState<Set<string>>(new Set());
 
   const tierMutation = useMutation({
@@ -168,16 +168,20 @@ export default function TastePage() {
         </div>
       </div>
 
-      {!hasLibrary && (
+      {isPending ? (
+        <div role="status" className="rounded-lg border border-border bg-surface-2 px-4 py-3 text-sm text-fg-muted">
+          Loading your library…
+        </div>
+      ) : !hasLibrary && (
         <div className="rounded-lg border border-border bg-surface-2 px-4 py-3 text-sm text-fg-muted">
           Connect Lidarr to see your taste.
         </div>
       )}
 
       <div className="grid grid-cols-3 gap-3">
-        <Tile label="Artists" value={data?.total_artists ?? 0} />
-        <Tile label="Albums" value={data?.total_albums ?? 0} />
-        <Tile label="Genres" value={data?.total_genres ?? 0} />
+        <Tile label="Artists" value={data?.total_artists} />
+        <Tile label="Albums" value={data?.total_albums} />
+        <Tile label="Genres" value={data?.total_genres} />
       </div>
 
       {hasLibrary && (

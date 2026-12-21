@@ -32,6 +32,13 @@ function wrap(ui: React.ReactNode) {
 }
 
 describe("TastePage", () => {
+  it("shows a loading state, not the connect-Lidarr hint, while the profile loads", () => {
+    vi.spyOn(globalThis, "fetch").mockReturnValue(new Promise(() => {}));
+    render(wrap(<TastePage />));
+    expect(screen.getByRole("status").textContent).toMatch(/Loading your library/);
+    expect(screen.queryByText(/Connect Lidarr/)).toBeNull();
+  });
+
   it("renders tiles, genres, artists, eras, summary, and sections", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify(payload), { status: 200 }));
     render(wrap(<TastePage />));
